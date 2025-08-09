@@ -91,15 +91,43 @@
             </div>
             <div class="card-body">
                 <div class="d-grid gap-2">
-                    <a href="{{ url_for('add_dog') }}" class="btn btn-success">
-                        <i class="fas fa-plus me-1"></i>Add Dog to Park
-                    </a>
-                    <a href="{{ url_for('history') }}" class="btn btn-outline-primary">
-                        <i class="fas fa-history me-1"></i>View History
-                    </a>
-                    <a href="{{ url_for('dogs') }}" class="btn btn-outline-secondary">
-                        <i class="fas fa-dog me-1"></i>All Dogs
-                    </a>
+                    <form method="POST" action="{{ url_for('update_status') }}">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Update Park Status</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="is_occupied" id="empty" value="false" checked>
+                                    <label class="form-check-label" for="empty">
+                                        <i class="fas fa-circle text-success me-2"></i>Empty
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="is_occupied" id="occupied" value="true">
+                                    <label class="form-check-label" for="occupied">
+                                        <i class="fas fa-circle text-danger me-2"></i>Occupied
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Update Status
+                        </button>
+                    </div>
+                </form>
+                <div class="text-success">
+                    <hr>
+                </div>
+                <a href="{{ url_for('add_dog') }}" class="btn btn-success">
+                    <i class="fas fa-plus me-1"></i>Add Dog to Park
+                </a>
                 </div>
             </div>
         </div>
@@ -113,7 +141,6 @@
             <div class="card-header bg-warning text-dark">
                 <h5 class="mb-0">
                     <i class="fas fa-dog me-2"></i>Dogs Currently at the Park
-                    <span class="badge bg-dark ms-2">{{ active_dogs|length }}</span>
                 </h5>
             </div>
             <div class="card-body">
@@ -166,7 +193,7 @@
                 {% else %}
                     <div class="text-center py-4">
                         <i class="fas fa-dog text-muted" style="font-size: 3rem;"></i>
-                        <p class="text-muted mt-2">No dogs currently at the park</p>
+                        <p class="text-muted mt-2">No dogs currently listed</p>
                         <a href="{{ url_for('add_dog') }}" class="btn btn-success">
                             <i class="fas fa-plus me-1"></i>Add First Dog
                         </a>

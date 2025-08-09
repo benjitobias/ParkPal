@@ -153,7 +153,8 @@ def update_status():
                 # dog = Dog.query.get_or_404(dog_id)
                 dog.is_active = False
             # db.session.commit()
-
+        else:
+            dog_count = ">1"
         # Create new status entry
         new_status = ParkStatus(
             is_occupied=is_occupied,
