@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Update Status{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>Update Park Status
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Park Status</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="is_occupied" id="empty" value="false" checked>
+                                    <label class="form-check-label" for="empty">
+                                        <i class="fas fa-circle text-success me-2"></i>Empty
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="is_occupied" id="occupied" value="true">
+                                    <label class="form-check-label" for="occupied">
+                                        <i class="fas fa-circle text-danger me-2"></i>Occupied
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="dog_count" class="form-label fw-bold">Number of Dogs</label>
+                        <input type="number" class="form-control" id="dog_count" name="dog_count" min="0" max="50" value="0">
+                        <div class="form-text">How many dogs are currently at the park?</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="notes" class="form-label fw-bold">Additional Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Any additional information about the park status..."></textarea>
+                        <div class="form-text">Optional: Add notes about conditions, weather, or other relevant info.</div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Update Status
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Current Status Preview -->
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle me-2"></i>Current Status
+                </h5>
+            </div>
+            <div class="card-body">
+                <div id="current-status">
+                    <p class="text-muted">Loading current status...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Load current status
+fetch('/api/status')
+    .then(response => response.json())
+    .then(data => {
+        const statusDiv = document.getElementById('current-status');
+        if (data.park_status) {
+            const status = data.park_status;
+            statusDiv.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Status:</strong> 
+                            <span class="badge bg-${status.status_class}">${status.status_text}</span>
+                        </p>
+                        <p><strong>Dogs:</strong> ${status.dog_count}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Last Updated:</strong> ${new Date(status.last_updated).toLocaleString()}</p>
+                        ${status.notes ? `<p><strong>Notes:</strong> ${status.notes}</p>` : ''}
+                    </div>
+                </div>
+            `;
+        } else {
+            statusDiv.innerHTML = '<p class="text-muted">No status information available</p>';
+        }
+    })
+    .catch(error => {
+        console.error('Error loading status:', error);
+        document.getElementById('current-status').innerHTML = '<p class="text-danger">Error loading status</p>';
+    });
+
+// Update dog count based on occupancy
+document.querySelectorAll('input[name="is_occupied"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+        const dogCountInput = document.getElementById('dog_count');
+        if (this.value === 'false') {
+            dogCountInput.value = '0';
+        }
+    });
+});
+</script>
+{% endblock %} 

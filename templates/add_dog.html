@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Add Dog{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-plus me-2"></i>Add Dog to Park
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="name" class="form-label fw-bold">Dog Name *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="breed" class="form-label fw-bold">Breed</label>
+                                <input type="text" class="form-control" id="breed" name="breed" placeholder="e.g., Golden Retriever">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="owner_name" class="form-label fw-bold">Owner Name</label>
+                                <input type="text" class="form-control" id="owner_name" name="owner_name" placeholder="e.g., John Smith">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="size" class="form-label fw-bold">Size</label>
+                                <select class="form-select" id="size" name="size">
+                                    <option value="Small">Small</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Large">Large</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload Section -->
+                    <div class="mb-4">
+                        <label for="photo" class="form-label fw-bold">Dog Photo</label>
+                        <div class="row">
+                            <div class="col-md-8">
+                                <input type="file" class="form-control" id="photo" name="photo" accept="image/*">
+                                <div class="form-text">
+                                    Upload a photo of your dog (PNG, JPG, JPEG, GIF, WEBP). Max size: 16MB.
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="photo-preview-container">
+                                    <img id="photo-preview" src="#" alt="Photo preview" style="display: none; max-width: 100%; height: 120px; object-fit: cover; border-radius: 8px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Friendliness Level</label>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="friendliness" id="friendly" value="Friendly" checked>
+                                    <label class="form-check-label text-success" for="friendly">
+                                        <i class="fas fa-heart me-1"></i>Friendly
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="friendliness" id="shy" value="Shy">
+                                    <label class="form-check-label text-warning" for="shy">
+                                        <i class="fas fa-meh me-1"></i>Shy
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="friendliness" id="aggressive" value="Aggressive">
+                                    <label class="form-check-label text-danger" for="aggressive">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>Aggressive
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="friendliness" id="unknown" value="Unknown">
+                                    <label class="form-check-label text-secondary" for="unknown">
+                                        <i class="fas fa-question me-1"></i>Unknown
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-text">
+                            This helps other dog owners know what to expect when visiting the park.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-1"></i>Cancel
+                        </a>
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-plus me-1"></i>Add Dog
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Tips Card -->
+        <div class="card mt-4 shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>Tips for Adding Dogs
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <strong>Be honest about friendliness:</strong> This helps everyone have a safe and enjoyable experience.
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <strong>Add a photo:</strong> Helps other owners recognize your dog at the park.
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <strong>Update when leaving:</strong> Remember to remove dogs when they leave the park.
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <strong>Include owner name:</strong> Helps with communication if needed.
+                    </li>
+                    <li>
+                        <i class="fas fa-check text-success me-2"></i>
+                        <strong>Accurate breed info:</strong> Helps other owners understand your dog's characteristics.
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Photo preview functionality
+document.getElementById('photo').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('photo-preview');
+    
+    if (file) {
+        // Check file size (16MB limit)
+        if (file.size > 16 * 1024 * 1024) {
+            alert('File size must be less than 16MB');
+            this.value = '';
+            preview.style.display = 'none';
+            return;
+        }
+        
+        // Check file type
+        const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+        if (!allowedTypes.includes(file.type)) {
+            alert('Please upload a valid image file (PNG, JPG, JPEG, GIF, WEBP)');
+            this.value = '';
+            preview.style.display = 'none';
+            return;
+        }
+        
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    } else {
+        preview.style.display = 'none';
+    }
+});
+</script>
+{% endblock %} 

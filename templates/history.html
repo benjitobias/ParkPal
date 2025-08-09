@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}History{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-history me-2"></i>Park Status History
+                </h4>
+            </div>
+            <div class="card-body">
+                {% if status_history %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>Dogs</th>
+                                    <th>Notes</th>
+                                    <th>Time Ago</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for status in status_history %}
+                                    <tr>
+                                        <td>
+                                            <small class="text-muted">
+                                                {{ status.last_updated.strftime('%Y-%m-%d %H:%M') }}
+                                            </small>
+                                        </td>
+                                        <td>
+                                            {% if status.is_occupied %}
+                                                <span class="badge bg-danger">
+                                                    <i class="fas fa-circle me-1"></i>Occupied
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-success">
+                                                    <i class="fas fa-circle me-1"></i>Empty
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-secondary">
+                                                <i class="fas fa-dog me-1"></i>{{ status.dog_count }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            {% if status.notes %}
+                                                <small class="text-muted">{{ status.notes }}</small>
+                                            {% else %}
+                                                <small class="text-muted">-</small>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <small class="text-muted relative-time" data-timestamp="{{ format_timestamp_for_js(status.last_updated) }}">
+                                                Loading...
+                                            </small>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-history text-muted" style="font-size: 3rem;"></i>
+                        <p class="text-muted mt-2">No status history available</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Card -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-chart-bar me-2"></i>Quick Statistics
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h4 class="text-primary">{{ status_history|length }}</h4>
+                            <small class="text-muted">Total Updates</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h4 class="text-danger">
+                                {{ status_history|selectattr('is_occupied', 'equalto', true)|list|length }}
+                            </h4>
+                            <small class="text-muted">Times Occupied</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h4 class="text-success">
+                                {{ status_history|selectattr('is_occupied', 'equalto', false)|list|length }}
+                            </h4>
+                            <small class="text-muted">Times Empty</small>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="text-center">
+                            <h4 class="text-warning">
+                                {% set total_dogs = status_history|sum(attribute='dog_count') %}
+                                {{ total_dogs }}
+                            </h4>
+                            <small class="text-muted">Total Dogs Tracked</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- JavaScript is handled by app.js -->
+{% endblock %} 

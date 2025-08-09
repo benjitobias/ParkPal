@@ -1,0 +1,234 @@
+/* Custom styles for ParkPal */
+
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+    border-bottom: none;
+}
+
+.status-indicator {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+}
+
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.badge {
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Custom card hover effects */
+.card:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Status colors */
+.status-empty {
+    color: #198754;
+}
+
+.status-occupied {
+    color: #dc3545;
+}
+
+/* Dog friendliness indicators */
+.friendliness-friendly {
+    border-left: 4px solid #198754;
+}
+
+.friendliness-shy {
+    border-left: 4px solid #ffc107;
+}
+
+.friendliness-aggressive {
+    border-left: 4px solid #dc3545;
+}
+
+.friendliness-unknown {
+    border-left: 4px solid #6c757d;
+}
+
+/* Last updated indicator styles */
+.last-updated-indicator {
+    padding: 8px 12px;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+    border-left: 3px solid #198754;
+}
+
+.last-updated-indicator.fresh {
+    border-left-color: #198754;
+    background-color: #d1e7dd;
+}
+
+.last-updated-indicator.stale {
+    border-left-color: #dc3545;
+    background-color: #f8d7da;
+}
+
+.last-updated-indicator.old {
+    border-left-color: #ffc107;
+    background-color: #fff3cd;
+}
+
+.relative-time {
+    font-weight: 500;
+}
+
+.relative-time.fresh {
+    color: #198754;
+}
+
+.relative-time.stale {
+    color: #dc3545;
+}
+
+.relative-time.old {
+    color: #856404;
+}
+
+/* Dog photo styles */
+.dog-photo {
+    border-radius: 10px 10px 0 0;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover .dog-photo {
+    transform: scale(1.02);
+}
+
+.photo-preview-container {
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.photo-preview-container:hover {
+    border-color: #198754;
+    background-color: #d1e7dd;
+}
+
+/* File upload styling */
+input[type="file"] {
+    cursor: pointer;
+}
+
+input[type="file"]::-webkit-file-upload-button {
+    background: #198754;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+input[type="file"]::-webkit-file-upload-button:hover {
+    background: #146c43;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .btn {
+        font-size: 0.9rem;
+    }
+    
+    .dog-photo {
+        height: 150px !important;
+    }
+}
+
+/* Loading animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #198754;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Custom alert styles */
+.alert {
+    border-radius: 8px;
+    border: none;
+}
+
+/* Footer styling */
+footer {
+    margin-top: auto;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #198754;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #146c43;
+} 
